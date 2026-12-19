@@ -1,0 +1,60 @@
+/* ============================================================================
+   [AR] استعادة أزرار التمرير (الأسهم) وتوسيع شريط التمرير في واجهة GTK3 على أوبونتو
+   [EN] Restore GTK3 scrollbar steppers (arrow buttons) and widen slider on Ubuntu GNOME
+   [TH] กู้คืนปุ่มลูกศรเลื่อน (Steppers) และขยายความกว้างแถบเลื่อน GTK3 บน Ubuntu GNOME
+   [JA] Ubuntu GNOME の GTK3 スクロールバー上下矢印ボタン（ステッパー）復活・幅広化設定
+   ============================================================================ */
+
+scrollbar {
+  /* [AR] تفعيل أزرار الأسهم / [EN] Enable up/down arrow buttons / [TH] เปิดใช้งานปุ่มลูกศรขึ้น-ลง / [JA] 上下矢印ボタンを有効化 */
+  -GtkScrollbar-has-backward-stepper: 1 !important;
+  -GtkScrollbar-has-forward-stepper: 1 !important;
+  -GtkScrollbar-has-secondary-backward-stepper: 0;
+  -GtkScrollbar-has-secondary-forward-stepper: 0;
+
+  /* [AR] تحديد عرض الشريط والحد الأدنى لطول المقبض / [EN] Set slider width, stepper size, and min slider length / [TH] กำหนดความกว้างแถบเลื่อน ขนาดปุ่ม และความยาวขั้นต่ำของตัวเลื่อน / [JA] スライダー幅・ボタンサイズ・最小スライダー長を固定 */
+  -GtkRange-slider-width: 18;
+  -GtkRange-stepper-size: 18;
+  -GtkScrollbar-min-slider-length: 30;
+}
+
+.scrollbar,
+.scrollbar.vertical,
+.scrollbar.horizontal {
+  /* [AR] إزالة الهوامش بين الشريط والأزرار / [EN] Remove margins/padding so buttons sit flush with slider / [TH] ลบระยะขอบเพื่อให้ปุ่มติดกับแถบเลื่อนพอดี / [JA] スライダーと矢印ボタンの隙間を排除 */
+  background-image: none !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+scrollbar button {
+  /* [AR] تثبيت أبعاد ولون أزرار التمرير / [EN] Force stepper button visibility and dimensions / [TH] บังคับแสดงปุ่มลูกศรและกำหนดขนาดคงที่ / [JA] 潰れている矢印ボタンを強制表示しサイズと枠線を固定 */
+  display: block !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  margin: 0 !important;
+  background-color: #eeeeee !important;
+  border: 1px solid #999999 !important;
+}
+
+/* [AR] تعيين أيقونات الأسهم / [EN] Bind standard GTK symbolic arrow icons / [TH] กำหนดไอคอนลูกศรมาตรฐานของ GTK / [JA] 各方向の矢印アイコンを割り当て */
+scrollbar button.up    { -gtk-icon-source: -gtk-icontheme("pan-up-symbolic") !important; }
+scrollbar button.down  { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic") !important; }
+scrollbar button.left  { -gtk-icon-source: -gtk-icontheme("pan-start-symbolic") !important; }
+scrollbar button.right { -gtk-icon-source: -gtk-icontheme("pan-end-symbolic") !important; }
+
+scrollbar slider {
+  /* [AR] توسيع مقبض التمرير لسهولة السحب / [EN] Widen scrollbar thumb for easier grabbing / [TH] ขยายตัวจับแถบเลื่อนให้ลากได้สะดวกขึ้น / [JA] つまみ（スライダー）を太くして精密ドラッグしやすく調整 */
+  min-width: 16px !important;
+  min-height: 16px !important;
+  border-radius: 7px !important;
+  background-color: #cccccc !important;
+  border: 1px solid #999999 !important;
+}
+
+/* [AR] تغيير اللون عند تمرير المؤشر / [EN] Darken slider on hover / [TH] เปลี่ยนสีเข้มขึ้นเมื่อนำเมาส์ไปวาง / [JA] マウスホバー時の色変化 */
+scrollbar slider:hover {
+  background-color: #aaaaaa !important;
+}
+
