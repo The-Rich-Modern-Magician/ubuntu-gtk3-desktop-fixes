@@ -44,6 +44,23 @@ Ubuntu GNOME（Wayland）環境で長文ドキュメントやソースコード�
 
 ---
 
+## ⚠️ ملاحظات تقنية / Technical Notes & Caveats / ข้อควรระวังทางเทคนิค / 技術的な注意点
+
+* **AR (العربية):**
+  * **لتطبيقات GTK3 فقط:** هذا الكود مخصص حصريًا لملف `~/.config/gtk-3.0/gtk.css` ولا ينطبق على تطبيقات GTK4 أو المتصفحات مثل Firefox و Chrome.
+  * **تحذيرات الإيقاف (Deprecation Warnings):** تُعتبر خصائص مثل `-GtkScrollbar-has-backward-stepper` قديمة في إصدارات GTK3 الأحدث، لذا قد تظهر تحذيرات غير ضارة في الطرفية (Terminal)، لكنها ضرورية لإظهار أزرار الأسهم ولا تؤثر على الأداء.
+* **EN (English):**
+  * **GTK3 Only:** Strictly applies to `~/.config/gtk-3.0/gtk.css` (GTK3 apps). Does not affect GTK4 apps or custom-UI browsers like Firefox and Chrome.
+  * **Deprecation Warnings:** Properties like `-GtkScrollbar-has-backward-stepper` trigger harmless deprecation warnings in the terminal on newer GTK3 builds, but remain required to force stepper arrows to render.
+* **TH (ภาษาไทย):**
+  * **สำหรับแอป GTK3 เท่านั้น:** โค้ดนี้ใช้ได้เฉพาะกับ `~/.config/gtk-3.0/gtk.css` (แอปพลิเคชัน GTK3) เท่านั้น ไม่มีผลกับแอป GTK4 หรือเบราว์เซอร์ที่มี UI เฉพาะตัวอย่าง Firefox และ Chrome
+  * **คำเตือน Deprecation Warnings:** คุณสมบัติอย่าง `-GtkScrollbar-has-backward-stepper` อาจแสดงข้อความแจ้งเตือนใน Terminal บน GTK3 รุ่นใหม่ แต่ไม่มีอันตรายและจำเป็นต้องใส่ไว้เพื่อบังคับให้ปุ่มลูกศรแสดงผล
+* **JA (日本語):**
+  * **GTK3アプリ専用（GTK3 Only）：** `~/.config/gtk-3.0/gtk.css`（GTK3アプリ）専用であり、GTK4アプリや独自UIを持つ Firefox・Chrome には適用されません。
+  * **非推奨警告（Deprecation Warnings）：** `-GtkScrollbar-has-backward-stepper` 等は新しいGTK3でターミナル上に無害な警告ログを出しますが、矢印ボタンを強制表示させるために不可欠であり動作には一切支障ありません。
+
+---
+
 ## License
 MIT License — Copyright (c) 2026 The-Rich-Modern-Magician
 
